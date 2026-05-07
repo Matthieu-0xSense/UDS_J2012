@@ -1,0 +1,62 @@
+# =============================================================================
+# Public-repo gitignore: WHITELIST mode.
+# Everything is excluded by default; only our own J2012 module + docs are
+# tracked. The HYDAC MATCH SDK and TTControl BSP under C0_C/include and
+# C0_C/env are PROPRIETARY and must NEVER be committed to a public repo.
+# =============================================================================
+
+# Step 1: ignore everything at the repo root.
+/*
+
+# Step 2: re-include the bookkeeping files we own.
+!.gitignore
+!.gitattributes
+!README.md
+!LICENSE
+
+# Step 3: descend into the source tree, ignoring siblings at every level
+# until we reach our own code.
+!C0_C/
+C0_C/*
+!C0_C/src/
+
+C0_C/src/*
+!C0_C/src/_app/
+
+C0_C/src/_app/*
+!C0_C/src/_app/J2012Dtc/
+
+# (J2012Dtc directory: track everything inside it)
+
+# Belt-and-braces guards in case anything sneaks in via globs above.
+# These paths are vendor-owned and must stay out of the public repo.
+C0_C/include/
+C0_C/env/
+C0_C/_doc/
+C0_C/_debug/
+C0_C/src/_app/AUTO_*/
+C0_C/src/_app/2App/
+C0_C/src/_app/AppCode.*
+C0_C/src/_app/AppBspMem.*
+C0_C/src/main_cen.c
+C0_C/src/appconfig.h
+C0_C/src/autoconfig.h
+*.hdb
+*.hdb_*
+*.bcm*
+*.lib
+*.hex
+*.cmm
+*.chm
+*.exe
+*.mpf
+*.sym
+Output/
+.cecli*
+.aider*
+.claude/
+**/.idea/
+.DS_Store
+Thumbs.db
+*.bak
+*~
